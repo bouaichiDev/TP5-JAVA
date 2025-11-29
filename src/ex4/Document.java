@@ -7,7 +7,7 @@ public class Document  {
 
 	public Document(String title) {
 		 
-		this.numEnreg += compteur;
+		this.numEnreg =++ compteur;
 		this.title = title;
 	}
 

@@ -1,7 +1,6 @@
 package ex4;
 
 import java.util.Scanner;
- 
 
 public class TestBibliotheque {
 
@@ -11,19 +10,18 @@ public class TestBibliotheque {
 		// Lire la capacité de la bibliothèque
 		System.out.print("Entrez la capacité de la bibliothèque (nombre de documents): ");
 		int n = scanner.nextInt();
-		scanner.nextLine(); // Consommer le retour à la ligne
+		scanner.nextLine();  
 
-		// Créer la bibliothèque
+		// bibliothèque
 		Bibliotheque biblio = new Bibliotheque(n);
 
-		// Initialiser avec deux documents
-//		System.out.println("\n=== Initialisation de la bibliothèque ===");
-//		Document doc1 = new Roman("Le Petit Prince", "Antoine de Saint-Exupéry", 96, 12.50);
-//		Document doc2 = new Revue("Science et Vie", "Novembre", 2025);
-//
-//		biblio.ajouter(doc1);
-//		biblio.ajouter(doc2);
-//		System.out.println("Deux documents initiaux ajoutés avec succès.\n");
+		// Initialiser avec deux documents 
+		Document doc1 = new Roman("Le Petit Prince", "Antoine de Saint-Exupéry", 96, 12.50);
+		Document doc2 = new Revue("Science et Vie", "Novembre", 2025);
+
+		biblio.ajouter(doc1);
+		biblio.ajouter(doc2);
+		System.out.println("Deux documents initiaux ajoutés avec succès.\n");
 
 		// Menu principal
 		boolean quitter = false;
@@ -31,7 +29,7 @@ public class TestBibliotheque {
 		while (!quitter) {
 			afficherMenu();
 			int choix = scanner.nextInt();
-			scanner.nextLine(); // Consommer le retour à la ligne
+			scanner.nextLine(); 
 
 			switch (choix) {
 			case 1:
@@ -70,17 +68,15 @@ public class TestBibliotheque {
 	}
 
 	private static void afficherMenu() {
-		System.out.println("\n╔════════════════════════════════════════╗");
-		System.out.println("║   MENU - GESTION DE BIBLIOTHÈQUE      ║");
-		System.out.println("╚════════════════════════════════════════╝");
-		System.out.println("1. Ajouter un document");
+ 		System.out.println("**** GESTION DE BIBLIOTHÈQUE ***");
+ 		System.out.println("1. Ajouter un document");
 		System.out.println("2. Afficher tous les documents");
 		System.out.println("3. Supprimer un document");
 		System.out.println("4. Rechercher un document par numéro");
 		System.out.println("5. Afficher les auteurs");
 		System.out.println("6. Afficher les informations de la bibliothèque");
 		System.out.println("0. Quitter");
-		System.out.print("\nVotre choix: ");
+		System.out.println("Votre choix: ");
 	}
 
 	private static void ajouterDocument(Bibliotheque biblio, Scanner scanner) {
@@ -90,50 +86,50 @@ public class TestBibliotheque {
 		System.out.println("2. Manuel");
 		System.out.println("3. Revue");
 		System.out.println("4. Dictionnaire");
-		System.out.print("Votre choix: ");
+		System.out.println("Votre choix: ");
 
 		int type = scanner.nextInt();
 		scanner.nextLine();
 
-		System.out.print("Titre: ");
+		System.out.println("Titre: ");
 		String titre = scanner.nextLine();
 
 		Document doc = null;
 
 		switch (type) {
 		case 1: // Roman
-			System.out.print("Auteur: ");
+			System.out.println("Auteur: ");
 			String auteurRoman = scanner.nextLine();
-			System.out.print("Nombre de pages: ");
+			System.out.println("Nombre de pages: ");
 			int pagesRoman = scanner.nextInt();
-			System.out.print("Prix: ");
+			System.out.println("Prix: ");
 			double prix = scanner.nextDouble();
 			scanner.nextLine();
 			doc = new Roman(titre, auteurRoman, pagesRoman, prix);
 			break;
 
 		case 2: // Manuel
-			System.out.print("Auteur: ");
+			System.out.println("Auteur: ");
 			String auteurManuel = scanner.nextLine();
-			System.out.print("Nombre de pages: ");
+			System.out.println("Nombre de pages: ");
 			int pagesManuel = scanner.nextInt();
 			scanner.nextLine();
-			System.out.print("Niveau: ");
+			System.out.println("Niveau: ");
 			String niveau = scanner.nextLine();
 			doc = new Manuel(titre, auteurManuel, pagesManuel, niveau);
 			break;
 
 		case 3: // Revue
-			System.out.print("Mois: ");
+			System.out.println("Mois: ");
 			String mois = scanner.nextLine();
-			System.out.print("Année: ");
+			System.out.println("Année: ");
 			int annee = scanner.nextInt();
 			scanner.nextLine();
 			doc = new Revue(titre, mois, annee);
 			break;
 
 		case 4: // Dictionnaire
-			System.out.print("Langue: ");
+			System.out.println("Langue: ");
 			String langue = scanner.nextLine();
 			doc = new Dictionnaire(titre, langue);
 			break;
@@ -144,9 +140,9 @@ public class TestBibliotheque {
 		}
 
 		if (biblio.ajouter(doc)) {
-			System.out.println("✓ Document ajouté avec succès!");
+			System.out.println("Document ajouté avec succès!");
 		} else {
-			System.out.println("✗ Échec de l'ajout du document.");
+			System.out.println("Échec de l'ajout du document.");
 		}
 	}
 
@@ -159,35 +155,35 @@ public class TestBibliotheque {
 		Document doc = biblio.document(numEnreg);
 		if (doc != null) {
 			System.out.println("Document trouvé: " + doc);
-			System.out.print("Confirmer la suppression? (o/n): ");
+			System.out.println("Confirmer la suppression? (o/n): ");
 			String confirmation = scanner.nextLine();
 
 			if (confirmation.equalsIgnoreCase("o") || confirmation.equalsIgnoreCase("oui")) {
 				if (biblio.supprimer(doc)) {
-					System.out.println("✓ Document supprimé avec succès!");
+					System.out.println("Document supprimé avec succès!");
 				} else {
-					System.out.println("✗ Échec de la suppression.");
+					System.out.println("Échec de la suppression.");
 				}
 			} else {
 				System.out.println("Suppression annulée.");
 			}
 		} else {
-			System.out.println("✗ Aucun document trouvé avec ce numéro.");
+			System.out.println("Aucun document trouvé avec ce numéro.");
 		}
 	}
 
 	private static void rechercherDocument(Bibliotheque biblio, Scanner scanner) {
 		System.out.println("\n=== Rechercher un document ===");
-		System.out.print("Entrez le numéro d'enregistrement: ");
+		System.out.println("Entrez le numéro d'enregistrement: ");
 		int numEnreg = scanner.nextInt();
 		scanner.nextLine();
 
 		Document doc = biblio.document(numEnreg);
 		if (doc != null) {
-			System.out.println("✓ Document trouvé:");
+			System.out.println("Document trouvé:");
 			System.out.println(doc);
 		} else {
-			System.out.println("✗ Aucun document trouvé avec ce numéro.");
+			System.out.println("Aucun document trouvé avec ce numéro.");
 		}
 	}
 }
